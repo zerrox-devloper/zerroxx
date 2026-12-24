@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>This Page Is Locked</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Base Reset & Dark Obsidian Background */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(145deg, #07070c 0%, #0a0a12 50%, #0d0d16 100%);
+      color: #f8fafc;
+      user-select: none;
+    }
+
+    /* Ambient Drifting Glowing Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(88px);
+      pointer-events: none;
+      will-change: transform, opacity;
+      z-index: 0;
+    }
+
+    /* Soft Purple Orb */
+    .orb-purple {
+      width: 300px;
+      height: 300px;
+      top: 8%;
+      left: 6%;
+      background: rgba(168, 85, 247, 0.28);
+      animation: driftPurple 14s ease-in-out infinite alternate;
+    }
+
+    /* Soft Cyan Orb */
+    .orb-cyan {
+      width: 280px;
+      height: 280px;
+      bottom: 8%;
+      right: 6%;
+      background: rgba(34, 211, 238, 0.24);
+      animation: driftCyan 16s ease-in-out infinite alternate;
+    }
+
+    /* Subtle Pink Orb */
+    .orb-pink {
+      width: 230px;
+      height: 230px;
+      top: 52%;
+      left: 52%;
+      transform: translate(-50%, -50%);
+      background: rgba(244, 114, 182, 0.18);
+      animation: pulsePink 10s ease-in-out infinite;
+    }
+
+    @keyframes driftPurple {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.72; }
+      100% { transform: translate(42px, 34px) scale(1.14); opacity: 0.96; }
+    }
+
+    @keyframes driftCyan {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.68; }
+      100% { transform: translate(-38px, -30px) scale(1.16); opacity: 0.94; }
+    }
+
+    @keyframes pulsePink {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.52; }
+      50% { transform: translate(-50%, -50%) scale(1.14); opacity: 0.86; }
+    }
+
+    /* Frosted Glassmorphism Card */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 28px 64px -14px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 42px rgba(168, 85, 247, 0.12),
+        0 0 28px rgba(34, 211, 238, 0.08);
+    }
+
+    /* Breathing Glow Padlock Container */
+    .lock-icon-wrap {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      animation: breatheGlow 3.8s ease-in-out infinite;
+    }
+
+    @keyframes breatheGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 22px rgba(34, 211, 238, 0.22),
+          0 0 36px rgba(168, 85, 247, 0.16),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow:
+          0 0 34px rgba(168, 85, 247, 0.38),
+          0 0 50px rgba(244, 114, 182, 0.22),
+          inset 0 1px 0 rgba(255, 255, 255, 0.34);
+        transform: scale(1.04);
+      }
+    }
+
+    /* Subtle Status Dot Pulse */
+    .status-dot {
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* Interactive Expanding Glowing Ripple on Tap/Click */
+    .glow-ripple {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(196, 181, 253, 0.72);
+      box-shadow:
+        0 0 16px rgba(34, 211, 238, 0.45),
+        0 0 28px rgba(168, 85, 247, 0.35);
+      transform: translate(-50%, -50%) scale(0.35);
+      animation: expandRipple 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes expandRipple {
+      0% {
+        transform: translate(-50%, -50%) scale(0.35);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(5.2);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-[100dvh] w-full px-5 py-8">
+
+  <!-- Ambient Floating Glow Orbs -->
+  <div class="ambient-orb orb-purple" aria-hidden="true"></div>
+  <div class="ambient-orb orb-cyan" aria-hidden="true"></div>
+  <div class="ambient-orb orb-pink" aria-hidden="true"></div>
+
+  <!-- Centered Frosted Glassmorphism Card -->
+  <main class="relative z-10 w-full max-w-[380px] glass-card rounded-3xl px-7 py-10 sm:px-9 sm:py-12 text-center">
+
+    <!-- Glowing Padlock Icon -->
+    <div class="flex justify-center mb-6">
+      <div class="lock-icon-wrap w-20 h-20 rounded-full flex items-center justify-center">
+        <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" aria-label="Locked Padlock">
+          <defs>
+            <linearGradient id="padlockGlowGrad" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a5f3fc" />
+              <stop offset="52%" stop-color="#d8b4fe" />
+              <stop offset="100%" stop-color="#fbcfe8" />
+            </linearGradient>
+          </defs>
+          <!-- Padlock Shackle -->
+          <path d="M16 21V15.5C16 11.0817 19.5817 7.5 24 7.5C28.4183 7.5 32 11.0817 32 15.5V21"
+                stroke="url(#padlockGlowGrad)" stroke-width="2.8" stroke-linecap="round" />
+          <!-- Padlock Body -->
+          <rect x="11" y="21" width="26" height="19.5" rx="5.5"
+                fill="rgba(216, 180, 254, 0.12)" stroke="url(#padlockGlowGrad)" stroke-width="2.4" />
+          <!-- Keyhole -->
+          <circle cx="24" cy="29.5" r="2.2" fill="#f0f9ff" />
+          <path d="M24 31.5V35" stroke="#f0f9ff" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Minimal Status Pill -->
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 mb-5">
+      <span class="status-dot w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9]"></span>
+      <span class="text-[11px] font-semibold tracking-[0.16em] text-slate-200/90 uppercase">PERMANENTLY LOCKED</span>
+    </div>
+
+    <!-- Main Heading -->
+    <h1 class="text-[26px] sm:text-[28px] font-semibold tracking-tight leading-tight bg-gradient-to-b from-white via-slate-100 to-purple-200 bg-clip-text text-transparent mb-3">
+      This Page Is Locked
+    </h1>
+
+    <!-- Calm Subtitle -->
+    <p class="text-[14px] sm:text-[15px] text-slate-300/80 leading-relaxed px-1">
+      This moment has ended and the site is now closed.
+    </p>
+
+  </main>
+
+  <!-- Interactive Tap/Click Glowing Ripple Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      try {
+        document.addEventListener('pointerdown', function (event) {
+          const ripple = document.createElement('span');
+          ripple.className = 'glow-ripple';
+          ripple.style.left = event.clientX + 'px';
+          ripple.style.top = event.clientY + 'px';
+          document.body.appendChild(ripple);
+
+          setTimeout(function () {
+            ripple.remove();
+          }, 820);
+        });
+      } catch (err) {
+        // Silently ignore any unexpected DOM errors
+      }
+    })();
+  </script>
+</body>
+</html>
