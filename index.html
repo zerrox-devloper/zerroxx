@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 — Zinnat ♡</title>
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & RESET (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================= */
+    :root {
+      --linen-base: #d6cbbd;
+      --chalk-bg: #1b1b1e;
+      --crimson: #8b1a24;
+      --crimson-bright: #b12230;
+      --crimson-dark: #5e1017;
+      --cream: #f8f1e4;
+      --kraft: #d7b996;
+      --ink: #2c2420;
+      --ink-muted: #6b5b52;
+      --amber: #ffcf70;
+      --error-soft: #fca5a5;
+      --font-hand: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', 'Chalkboard SE', cursive;
+      --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      color: var(--cream);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Warm Vintage Linen Desk Background with Subtle Woven Texture */
+    body {
+      background-color: var(--linen-base);
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 246, 232, 0.4) 0%, rgba(135, 112, 90, 0.28) 100%),
+        repeating-linear-gradient(0deg, rgba(110, 92, 74, 0.055) 0px, rgba(110, 92, 74, 0.055) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(110, 92, 74, 0.055) 0px, rgba(110, 92, 74, 0.055) 1px, transparent 1px, transparent 4px);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 16px 28px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       WARM GLOWING FAIRY LIGHTS & TOP-RIGHT AUDIO TOGGLE
+       ========================================================= */
+    .fairy-lights-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 52px;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fairy-bulb {
+      animation: twinkleBulb 2.8s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    .fairy-bulb:nth-child(2n) { animation-delay: 0.7s; animation-duration: 3.2s; }
+    .fairy-bulb:nth-child(3n) { animation-delay: 1.4s; animation-duration: 2.5s; }
+
+    @keyframes twinkleBulb {
+      0% { opacity: 0.6; filter: drop-shadow(0 0 4px rgba(255, 200, 90, 0.6)); }
+      100% { opacity: 1; filter: drop-shadow(0 0 11px rgba(255, 212, 115, 0.95)); }
+    }
+
+    #music-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(75, 61, 51, 0.25);
+      background: rgba(248, 241, 228, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #3a2e26;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(45, 34, 24, 0.18);
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    #music-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* =========================================================
+       CENTERED CHALKBOARD CARD STAGE & TRANSITIONS
+       ========================================================= */
+    .story-stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 396px;
+      perspective: 1100px;
+    }
+
+    .chalk-page {
+      width: 100%;
+      min-height: 525px;
+      border-radius: 22px;
+      padding: 22px 20px 20px;
+      background-color: var(--chalk-bg);
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.045) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(255, 255, 255, 0.035) 0%, transparent 50%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 3px);
+      border: 1.5px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        0 26px 56px rgba(34, 24, 16, 0.48),
+        0 6px 18px rgba(34, 24, 16, 0.28),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transform-origin: center center;
+    }
+
+    .chalk-page.enter {
+      animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .chalk-page.exit {
+      animation: pageExit 0.34s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes pageEnter {
+      0% { opacity: 0; transform: translateX(22px) rotateY(-10deg) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
+    }
+
+    @keyframes pageExit {
+      0% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
+      100% { opacity: 0; transform: translateX(-24px) rotateY(12deg) scale(0.96); }
+    }
+
+    /* Progress Dots & Subtle Next Button */
+    .page-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .p-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(248, 241, 228, 0.22);
+      transition: all 0.25s ease;
+    }
+
+    .p-dot.active {
+      background: var(--amber);
+      width: 18px;
+      border-radius: 9999px;
+    }
+
+    .next-btn {
+      margin-top: 18px;
+      text-align: center;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 207, 112, 0.94);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 207, 112, 0.44);
+      align-self: center;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .next-btn:hover {
+      background: rgba(255, 207, 112, 0.14);
+    }
+
+    .next-btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, var(--crimson-bright) 0%, var(--crimson) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 215, 215, 0.25);
+      border-radius: 9999px;
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .btn-crimson:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn-crimson:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .page-heading {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--amber);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .page-sub {
+      font-size: 12.5px;
+      color: rgba(248, 241, 228, 0.72);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    /* =========================================================
+       PAGE 1: COVER CARD (RIBBON, BOW, KITTENS, BADGES)
+       ========================================================= */
+    .cover-page {
+      cursor: pointer;
+    }
+
+    .cover-seam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.55), transparent);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .cover-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 3;
+    }
+
+    .washi-tape {
+      display: inline-block;
+      background: rgba(248, 232, 236, 0.92);
+      color: #6b2431;
+      font-family: var(--font-hand);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 2px 12px;
+      transform: rotate(-7deg);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+      border-left: 2px dashed rgba(139, 26, 36, 0.32);
+      border-right: 2px dashed rgba(139, 26, 36, 0.32);
+    }
+
+    .torn-welcome {
+      background: var(--cream);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 5px 11px 6px 8px;
+      transform: rotate(5deg);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.38);
+      text-align: center;
+      border: 1px dashed rgba(139, 26, 36, 0.28);
+    }
+
+    .torn-welcome span {
+      display: block;
+      font-family: var(--font-hand);
+      font-size: 13px;
+      color: var(--crimson);
+      line-height: 1.1;
+    }
+
+    .torn-welcome strong {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .ribbon-wrap {
+      position: relative;
+      margin: 12px -20px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .name-kraft-label {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 24px;
+      font-weight: 700;
+      padding: 4px 24px 6px;
+      border-radius: 8px;
+      border: 1.5px dashed var(--crimson);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+      margin-bottom: -8px;
+      position: relative;
+      z-index: 8;
+      transform: rotate(-1.5deg);
+    }
+
+    .satin-band {
+      width: 100%;
+      height: 32px;
+      background: linear-gradient(180deg, #a7222f 0%, #8b1a24 50%, #631118 100%);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 190, 195, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.38s ease, opacity 0.38s ease;
+    }
+
+    .cover-page.untying .satin-band {
+      transform: scaleX(1.25);
+      opacity: 0;
+    }
+
+    .bow-svg {
+      position: relative;
+      top: 12px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .cover-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 3;
+      margin-top: 22px;
+    }
+
+    .fav-badge {
+      background: #27252b;
+      border: 1.5px dashed rgba(248, 241, 228, 0.48);
+      color: var(--cream);
+      font-family: var(--font-hand);
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      transform: rotate(-4deg);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* =========================================================
+       PAGE 2: GREETING CARD (BUNTING, ANIMATED NAME, CALENDAR)
+       ========================================================= */
+    .bunting-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .bunting-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .flag {
+      background: var(--kraft);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13px;
+      width: 22px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .flag:nth-child(even) {
+      background: var(--cream);
+      color: var(--crimson);
+      transform: rotate(3deg);
+    }
+
+    .flag:nth-child(odd) {
+      transform: rotate(-3deg);
+    }
+
+    .torn-name-banner {
+      background: var(--cream);
+      color: var(--crimson);
+      padding: 7px 14px;
+      border-radius: 6px 14px 8px 12px;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+      border-top: 2px dashed rgba(139, 26, 36, 0.22);
+      border-bottom: 2px dashed rgba(139, 26, 36, 0.22);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .handwritten-name {
+      font-family: var(--font-hand);
+      font-size: 22px;
+      font-weight: 700;
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid transparent;
+      animation: writeName 1.6s steps(24, end) forwards;
+    }
+
+    @keyframes writeName {
+      from { max-width: 0; border-right-color: var(--crimson); }
+      95% { border-right-color: var(--crimson); }
+      to { max-width: 100%; border-right-color: transparent; }
+    }
+
+    .p2-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .calendar-wrap {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 8px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      transform: rotate(-1.5deg);
+    }
+
+    .cal-header {
+      font-family: var(--font-serif);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-align: center;
+      color: var(--crimson);
+      border-bottom: 1.5px solid rgba(139, 26, 36, 0.22);
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1.5px;
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 600;
+    }
+
+    .cal-day-name {
+      color: var(--ink-muted);
+      font-size: 7.5px;
+    }
+
+    .cal-heart-day {
+      position: relative;
+      color: #ffffff;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    .cal-heart-day::before {
+      content: '♥';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -52%);
+      font-size: 16px;
+      color: var(--crimson-bright);
+      z-index: -1;
+    }
+
+    .thank-note-card {
+      background: var(--kraft);
+      color: var(--ink);
+      border-radius: 8px 12px 10px 6px;
+      padding: 12px 10px 10px;
+      position: relative;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      transform: rotate(1.5deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .pin-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--crimson-bright);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .ty-title {
+      font-family: var(--font-hand);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--crimson-dark);
+      margin-bottom: 6px;
+    }
+
+    .ty-list {
+      list-style: none;
+      font-family: var(--font-hand);
+      font-size: 12px;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* =========================================================
+       PAGE 3: RED LETTER ENVELOPE & TORN PARCHMENT LETTER
+       ========================================================= */
+    .envelope-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .red-envelope {
+      width: 245px;
+      height: 164px;
+      background: linear-gradient(155deg, #a8202e 0%, #7d1520 100%);
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 215, 215, 0.25);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.48);
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease;
+    }
+
+    .red-envelope:hover {
+      transform: translateY(-4px);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.12));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .wax-seal {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #d63242, #7a101b);
+      border: 2px solid rgba(255, 200, 200, 0.35);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--cream);
+      position: relative;
+      z-index: 3;
+      margin-top: 16px;
+    }
+
+    .parchment-letter {
+      width: 100%;
+      background-color: var(--cream);
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 25px,
+        rgba(139, 26, 36, 0.13) 25px,
+        rgba(139, 26, 36, 0.13) 26px
+      );
+      color: var(--ink);
+      border-radius: 8px 14px 10px 12px;
+      padding: 20px 18px 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+      font-family: var(--font-hand);
+      font-size: 15.5px;
+      line-height: 1.55;
+      animation: pageEnter 0.45s ease forwards;
+    }
+
+    .parchment-letter p {
+      margin-bottom: 10px;
+    }
+
+    .letter-sign {
+      text-align: right;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-top: 6px;
+      margin-bottom: 0 !important;
+    }
+
+    /* =========================================================
+       PAGE 4: BONFIRE ("LET'S LEAVE BEHIND...")
+       ========================================================= */
+    .bonfire-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4px 0 12px;
+    }
+
+    .flame-anim {
+      transform-origin: 50% 85%;
+      animation: flickerFlame 1.25s ease-in-out infinite alternate;
+    }
+
+    @keyframes flickerFlame {
+      0% { transform: scale(1) rotate(-1.5deg); }
+      100% { transform: scale(1.07, 1.12) rotate(1.5deg); }
+    }
+
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      min-height: 76px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .burn-chip {
+      background: var(--cream);
+      color: var(--ink);
+      border: none;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-family: var(--font-hand);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .burn-chip.burning {
+      transform: translateY(-48px) scale(0.25);
+      opacity: 0;
+    }
+
+    .custom-chip-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chalk-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 9999px;
+      padding: 8px 14px;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .chalk-input::placeholder {
+      color: rgba(248, 241, 228, 0.55);
+    }
+
+    .chalk-input:focus {
+      border-color: var(--amber);
+    }
+
+    .spark-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffd166;
+      box-shadow: 0 0 8px #ff9f1c;
+      pointer-events: none;
+      animation: sparkFly 0.72s ease-out forwards;
+    }
+
+    @keyframes sparkFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.1); opacity: 0; }
+    }
+
+    /* =========================================================
+       PAGE 5: 2027 PROMISES PINNED NOTE
+       ========================================================= */
+    .promises-note {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 8px 14px 10px 10px;
+      padding: 24px 18px 20px;
+      position: relative;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      margin: 12px 0;
+    }
+
+    .clothespin {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 15px;
+      height: 30px;
+      background: linear-gradient(90deg, #b88758, #e0b88c, #a67648);
+      border-radius: 3px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.38);
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-hand);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+      border-radius: 10px;
+      background: rgba(215, 185, 150, 0.25);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .promise-item input {
+      accent-color: var(--crimson-bright);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sealed-stamp {
+      margin-top: 12px;
+      text-align: center;
+      font-family: var(--font-hand);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--crimson);
+      border: 2px dashed var(--crimson);
+      border-radius: 10px;
+      padding: 7px 12px;
+      transform: rotate(-2deg);
+      animation: pageEnter 0.4s ease forwards;
+    }
+
+    /* =========================================================
+       PAGE 6: SKY LANTERN & OPTIONAL MESSAGE BOX (WEB3FORMS)
+       ========================================================= */
+    .night-sky-window {
+      position: relative;
+      height: 138px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0b1326 0%, #1b2444 65%, #37284a 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .rising-lantern {
+      position: absolute;
+      bottom: -55px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: riseSkyLantern 4.2s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes riseSkyLantern {
+      0% { transform: translate(-50%, 0) scale(0.85); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translate(-50%, -195px) scale(0.55); opacity: 0; }
+    }
+
+    .wish-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(248, 241, 228, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .wish-textarea::placeholder {
+      color: rgba(248, 241, 228, 0.55);
+    }
+
+    .wish-textarea:focus {
+      border-color: var(--amber);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .wish-status {
+      margin-top: 10px;
+      font-size: 13.5px;
+      text-align: center;
+      color: var(--amber);
+      min-height: 20px;
+    }
+
+    .wish-status.error {
+      color: var(--error-soft);
+    }
+
+    /* =========================================================
+       AUTO-LOCK SCREEN (2 JAN 2027, 12:00 AM IST)
+       ========================================================= */
+    .lock-page {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Audio Element (Catbox MP3) -->
+  <audio id="bgMusic" loop preload="auto" src="https://files.catbox.moe/8ve6dc.mp3"></audio>
+
+  <!-- Warm Glowing Fairy Lights Across Top Edge -->
+  <div class="fairy-lights-wrap" aria-hidden="true">
+    <svg width="100%" height="52" viewBox="0 0 1200 52" preserveAspectRatio="none">
+      <path d="M0,6 Q150,40 300,12 T600,16 T900,12 T1200,8" fill="none" stroke="rgba(65, 50, 38, 0.55)" stroke-width="1.6" />
+      <g>
+        <circle class="fairy-bulb" cx="75" cy="22" r="4.5" fill="#ffd984" />
+        <circle class="fairy-bulb" cx="185" cy="27" r="4.5" fill="#ffcf70" />
+        <circle class="fairy-bulb" cx="300" cy="14" r="4.5" fill="#ffe19e" />
+        <circle class="fairy-bulb" cx="430" cy="27" r="4.5" fill="#ffcf70" />
+        <circle class="fairy-bulb" cx="565" cy="20" r="4.5" fill="#ffd984" />
+        <circle class="fairy-bulb" cx="705" cy="26" r="4.5" fill="#ffe19e" />
+        <circle class="fairy-bulb" cx="845" cy="18" r="4.5" fill="#ffcf70" />
+        <circle class="fairy-bulb" cx="980" cy="25" r="4.5" fill="#ffd984" />
+        <circle class="fairy-bulb" cx="1115" cy="17" r="4.5" fill="#ffe19e" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Clean Top-Right Music Toggle Pill -->
+  <button id="music-btn" type="button" aria-label="Toggle background music">
+    ♫ Off
+  </button>
+
+  <!-- Centered Single-Card Stage -->
+  <main class="story-stage">
+
+    <!-- =====================================================
+         AUTO-LOCK CARD (2 JAN 2027, 12:00 AM IST OR ?lock=1)
+         ===================================================== -->
+    <section id="page-lock" class="chalk-page lock-page hidden" aria-label="This Page Is Closed">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffcf70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+        <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
+      </svg>
+      <h1 style="font-family: var(--font-serif); font-size: 26px; color: var(--cream);">This Page Is Closed</h1>
+      <p style="font-size: 14px; color: rgba(248, 241, 228, 0.72); max-width: 260px;">
+        This New Year 2027 scrapbook has quietly closed on 2 Jan 2027.
+      </p>
+    </section>
+
+    <!-- =====================================================
+         PAGE 1: COVER CARD (TAP TO UNTIE & START MUSIC)
+         ===================================================== -->
+    <section id="page-0" class="chalk-page cover-page hidden" role="button" tabindex="0" aria-label="Tap to untie and open">
+      <div class="cover-seam" aria-hidden="true"></div>
+
+      <div class="cover-top-row">
+        <span class="washi-tape">always ♡</span>
+        <div class="torn-welcome">
+          <span>Welcome</span>
+          <strong>2027</strong>
+        </div>
+      </div>
+
+      <div class="ribbon-wrap">
+        <div class="name-kraft-label">Zinnat ♡</div>
+        <div class="satin-band">
+          <svg class="bow-svg" width="128" height="80" viewBox="0 0 130 82" fill="none" aria-hidden="true">
+            <path d="M65 26 C40 6, 10 12, 16 32 C22 48, 48 40, 65 28 Z" fill="#a8202d" stroke="#5e1017" stroke-width="1.5" />
+            <path d="M65 26 C90 6, 120 12, 114 32 C108 48, 82 40, 65 28 Z" fill="#a8202d" stroke="#5e1017" stroke-width="1.5" />
+            <path d="M58 30 L34 66 L47 62 L52 72 L64 34 Z" fill="#8b1a24" />
+            <path d="M72 30 L96 66 L83 62 L78 72 L66 34 Z" fill="#8b1a24" />
+            <rect x="57" y="19" width="16" height="16" rx="5" fill="#c22938" stroke="#5e1017" stroke-width="1.4" />
+            <line x1="65" y1="35" x2="65" y2="48" stroke="#f8f1e4" stroke-width="1.4" />
+            <rect x="54" y="48" width="22" height="27" rx="4" fill="#d7b996" stroke="#8b5e3c" stroke-width="1.2" />
+            <text x="65" y="66" text-anchor="middle" fill="#8b1a24" font-size="13">♡</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="cover-bottom-row">
+        <!-- Cute SVG Cuddling Kittens -->
+        <svg width="76" height="60" viewBox="0 0 80 62" fill="none" aria-hidden="true">
+          <path d="M14 52 C14 34 20 26 28 26 C36 26 40 34 40 52 Z" fill="#f5e6d3" stroke="#5c4a3e" stroke-width="1.6" />
+          <polygon points="18,29 21,18 28,26" fill="#f5e6d3" stroke="#5c4a3e" stroke-width="1.4" />
+          <polygon points="36,29 34,18 28,26" fill="#f5e6d3" stroke="#5c4a3e" stroke-width="1.4" />
+          <circle cx="24" cy="36" r="1.6" fill="#2c2420" />
+          <circle cx="32" cy="36" r="1.6" fill="#2c2420" />
+          <path d="M38 52 C38 35 44 27 52 27 C60 27 65 35 65 52 Z" fill="#e5a973" stroke="#5c4a3e" stroke-width="1.6" />
+          <polygon points="43,29 46,19 52,27" fill="#e5a973" stroke="#5c4a3e" stroke-width="1.4" />
+          <polygon points="60,29 58,19 52,27" fill="#e5a973" stroke="#5c4a3e" stroke-width="1.4" />
+          <circle cx="48" cy="37" r="1.6" fill="#2c2420" />
+          <circle cx="56" cy="37" r="1.6" fill="#2c2420" />
+          <text x="39" y="16" text-anchor="middle" fill="#e86a7a" font-size="13">♥</text>
+        </svg>
+        <div class="fav-badge">Favorite<br/>person ♡</div>
+      </div>
+
+      <span class="next-btn">Tap to untie &amp; open ✨</span>
+    </section>
+
+    <!-- =====================================================
+         PAGE 2: GREETING, ANIMATED NAME, CALENDAR & THANK YOU
+         ===================================================== -->
+    <section id="page-1" class="chalk-page hidden" aria-label="Greeting and Calendar">
+      <div>
+        <div class="page-dots" aria-hidden="true">
+          <span class="p-dot active"></span><span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span>
+        </div>
+
+        <div class="bunting-wrap">
+          <div class="bunting-row" aria-label="HAPPY">
+            <span class="flag">H</span><span class="flag">A</span><span class="flag">P</span><span class="flag">P</span><span class="flag">Y</span>
+          </div>
+          <div class="bunting-row" aria-label="NEW YEAR!">
+            <span class="flag">N</span><span class="flag">E</span><span class="flag">W</span>
+            <span style="width:5px;"></span>
+            <span class="flag">Y</span><span class="flag">E</span><span class="flag">A</span><span class="flag">R</span><span class="flag">!</span>
+          </div>
+        </div>
+
+        <div class="torn-name-banner">
+          <span class="handwritten-name">Zinnat Khayamkhani ♡</span>
+        </div>
+
+        <div class="p2-grid">
+          <!-- January 2027 Mini Calendar -->
+          <div class="calendar-wrap" aria-label="January 2027 Calendar">
+            <div class="cal-header">JANUARY 2027</div>
+            <div class="cal-grid">
+              <span class="cal-day-name">S</span><span class="cal-day-name">M</span><span class="cal-day-name">T</span><span class="cal-day-name">W</span><span class="cal-day-name">T</span><span class="cal-day-name">F</span><span class="cal-day-name">S</span>
+              <span></span><span></span><span></span><span></span><span></span><span class="cal-heart-day">1</span><span>2</span>
+              <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+              <span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+              <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span>
+              <span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+              <span>31</span>
+            </div>
+          </div>
+
+          <!-- Warm "Thank you for... ♡" Note -->
+          <div class="thank-note-card">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <p class="ty-title">Thank you for... ♡</p>
+            <ul class="ty-list">
+              <li>♡ every quiet smile</li>
+              <li>♡ making 2026 lighter</li>
+              <li>♡ being genuinely kind</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="next-btn" data-next="2">Next page →</button>
+    </section>
+
+    <!-- =====================================================
+         PAGE 3: RED LETTER ENVELOPE & TORN PARCHMENT LETTER
+         ===================================================== -->
+    <section id="page-2" class="chalk-page hidden" aria-label="A Letter for You">
+      <div>
+        <div class="page-dots" aria-hidden="true">
+          <span class="p-dot"></span><span class="p-dot active"></span><span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span>
+        </div>
+        <h2 class="page-heading">A Letter for You</h2>
+        <p class="page-sub" id="env-sub">Tap the heart wax seal to open</p>
+      </div>
+
+      <div class="envelope-stage">
+        <button id="envelope-btn" type="button" class="red-envelope" aria-label="Open red letter envelope">
+          <div class="env-flap" aria-hidden="true"></div>
+          <div class="wax-seal" aria-hidden="true">♡</div>
+        </button>
+
+        <article id="parchment-letter" class="parchment-letter hidden">
+          <p>Dear Zinnat,</p>
+          <p>Happy New Year 2027 ✨</p>
+          <p>As this new year begins, I just wanted to leave a quiet, sincere wish for you. I hope 2027 brings you peace, good health, and everything that makes you genuinely happy.</p>
+          <p>No matter where the year takes you, take care of yourself and have a wonderful year ahead.</p>
+          <p class="letter-sign">— A Stranger ♡</p>
+        </article>
+      </div>
+
+      <button id="p2-next" type="button" class="next-btn hidden" data-next="3">Next page →</button>
+    </section>
+
+    <!-- =====================================================
+         PAGE 4: BONFIRE ("LET'S LEAVE BEHIND...")
+         ===================================================== -->
+    <section id="page-3" class="chalk-page hidden" aria-label="Let's Leave Behind Bonfire">
+      <div>
+        <div class="page-dots" aria-hidden="true">
+          <span class="p-dot"></span><span class="p-dot"></span><span class="p-dot active"></span><span class="p-dot"></span><span class="p-dot"></span>
+        </div>
+        <h2 class="page-heading">Let's leave behind...</h2>
+        <p class="page-sub">Tap any paper chip to burn it into sparks</p>
+
+        <div class="bonfire-stage" id="bonfire-stage">
+          <svg width="94" height="82" viewBox="0 0 90 78" fill="none" aria-hidden="true">
+            <g class="flame-anim">
+              <path d="M45 8 C35 24 24 34 26 48 C28 58 36 62 45 62 C54 62 62 58 64 48 C66 34 55 24 45 8 Z" fill="#ff7b29" />
+              <path d="M45 22 C39 33 33 40 34 49 C35 56 40 59 45 59 C50 59 55 56 56 49 C57 40 51 33 45 22 Z" fill="#ffcf56" />
+            </g>
+            <rect x="20" y="56" width="50" height="9" rx="4" transform="rotate(14 45 60)" fill="#6b4423" />
+            <rect x="20" y="56" width="50" height="9" rx="4" transform="rotate(-14 45 60)" fill="#85562e" />
+          </svg>
+        </div>
+
+        <div class="chips-grid" id="bonfire-chips">
+          <button type="button" class="burn-chip">Distance ×</button>
+          <button type="button" class="burn-chip">Overthinking ×</button>
+          <button type="button" class="burn-chip">Misunderstandings ×</button>
+          <button type="button" class="burn-chip">Bad Days ×</button>
+          <button type="button" class="burn-chip">Silence ×</button>
+        </div>
+
+        <form id="custom-chip-form" class="custom-chip-row">
+          <input id="custom-chip-input" type="text" class="chalk-input" maxlength="28" placeholder="Add your own to burn..." />
+          <button type="submit" class="btn-crimson" style="padding: 8px 16px;">+</button>
+        </form>
+      </div>
+
+      <button type="button" class="next-btn" data-next="4">Next page →</button>
+    </section>
+
+    <!-- =====================================================
+         PAGE 5: 2027 PROMISES PINNED NOTE
+         ===================================================== -->
+    <section id="page-4" class="chalk-page hidden" aria-label="2027 Promises">
+      <div>
+        <div class="page-dots" aria-hidden="true">
+          <span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span><span class="p-dot active"></span><span class="p-dot"></span>
+        </div>
+        <h2 class="page-heading">2027 Promises</h2>
+        <p class="page-sub">Check all three to seal the promise</p>
+
+        <div class="promises-note" id="promises-note">
+          <div class="clothespin" aria-hidden="true"></div>
+          <label class="promise-item"><input type="checkbox" class="promise-cb" /> Take care of yourself every day</label>
+          <label class="promise-item"><input type="checkbox" class="promise-cb" /> Never stop smiling</label>
+          <label class="promise-item"><input type="checkbox" class="promise-cb" /> Make 2027 your happiest year</label>
+          <div id="sealed-stamp" class="sealed-stamp hidden">Pinky Promise Sealed ♡</div>
+        </div>
+      </div>
+
+      <button type="button" class="next-btn" data-next="5">Next page →</button>
+    </section>
+
+    <!-- =====================================================
+         PAGE 6: SKY LANTERN & MESSAGE BOX (WEB3FORMS)
+         ===================================================== -->
+    <section id="page-5" class="chalk-page hidden" aria-label="Sky Lantern and Message Box">
+      <div>
+        <div class="page-dots" aria-hidden="true">
+          <span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span><span class="p-dot active"></span>
+        </div>
+        <h2 class="page-heading">Write your 2027 wish...</h2>
+        <p class="page-sub">Release a glowing lantern &amp; leave a message (optional)</p>
+
+        <div class="night-sky-window" id="sky-window">
+          <svg width="100%" height="100%" viewBox="0 0 320 138" preserveAspectRatio="none" aria-hidden="true">
+            <circle cx="42" cy="28" r="1.6" fill="#fff" opacity="0.85" />
+            <circle cx="110" cy="20" r="1.8" fill="#fde68a" opacity="0.9" />
+            <circle cx="240" cy="30" r="1.5" fill="#fff" opacity="0.85" />
+            <circle cx="280" cy="58" r="1.8" fill="#fde68a" opacity="0.8" />
+            <circle cx="70" cy="76" r="1.3" fill="#fff" opacity="0.7" />
+          </svg>
+        </div>
+
+        <form id="lantern-form" novalidate>
+          <textarea
+            id="wish-input"
+            name="message"
+            class="wish-textarea"
+            maxlength="1000"
+            placeholder="Write your 2027 wish or say something..."
+            aria-label="Your 2027 wish or message"
+          ></textarea>
+          <div style="text-align: center;">
+            <button id="release-btn" type="submit" class="btn-crimson">Release Lantern ✨</button>
+          </div>
+        </form>
+        <p id="wish-status" class="wish-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <button type="button" class="next-btn" data-next="0">Replay from Cover ↺</button>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. AUTO-LOCK SYSTEM (2 JAN 2027, 12:00:00 AM IST)
+         ========================================================= */
+      const LOCK_TIMESTAMP = new Date('2027-01-02T00:00:00+05:30').getTime();
+      let forcePreview = false;
+      let forceLock = false;
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        forcePreview = params.get('preview') === '1';
+        forceLock = params.get('lock') === '1';
+      } catch (e) {}
+
+      const pages = [
+        document.getElementById('page-0'),
+        document.getElementById('page-1'),
+        document.getElementById('page-2'),
+        document.getElementById('page-3'),
+        document.getElementById('page-4'),
+        document.getElementById('page-5')
+      ];
+      const lockPage = document.getElementById('page-lock');
+      let currentPage = 0;
+
+      /* =========================================================
+         2. HTML5 AUDIO CONTROLLER (CATBOX MP3)
+         ========================================================= */
+      const bgMusic = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('music-btn');
+
+      function updateMusicButton() {
+        const playing = bgMusic && !bgMusic.paused && !bgMusic.muted;
+        musicBtn.textContent = playing ? '♫ On' : '♫ Off';
+      }
+
+      function playBackgroundMusic() {
+        if (!bgMusic) return;
+        bgMusic.muted = false;
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(function () { updateMusicButton(); })
+            .catch(function () { updateMusicButton(); });
+        } else {
+          updateMusicButton();
+        }
+      }
+
+      function pauseBackgroundMusic() {
+        if (!bgMusic) return;
+        bgMusic.pause();
+        updateMusicButton();
+      }
+
+      musicBtn.addEventListener('click', function () {
+        if (!bgMusic) return;
+        if (bgMusic.paused) playBackgroundMusic();
+        else pauseBackgroundMusic();
+      });
+
+      function enforceLock() {
+        const isLocked = forceLock || (!forcePreview && Date.now() >= LOCK_TIMESTAMP);
+        if (isLocked) {
+          pages.forEach(function (p) { p.classList.add('hidden'); });
+          lockPage.classList.remove('hidden');
+          lockPage.classList.add('enter');
+          pauseBackgroundMusic();
+          return true;
+        }
+        return false;
+      }
+
+      /* =========================================================
+         3. SMOOTH PAGE-BY-PAGE TRANSITION ENGINE
+         ========================================================= */
+      function goToPage(nextIdx) {
+        if (nextIdx === currentPage && !pages[currentPage].classList.contains('hidden')) return;
+        const currEl = pages[currentPage];
+        const nextEl = pages[nextIdx];
+
+        currEl.classList.remove('enter');
+        currEl.classList.add('exit');
+
+        setTimeout(function () {
+          currEl.classList.add('hidden');
+          currEl.classList.remove('exit');
+          currentPage = nextIdx;
+          nextEl.classList.remove('hidden', 'exit');
+          nextEl.classList.add('enter');
+        }, 310);
+      }
+
+      /* =========================================================
+         4. PAGE INTERACTIONS
+         ========================================================= */
+      // Page 1: Cover Card (Tap unties ribbon, starts Catbox MP3 & opens Page 2)
+      const page0 = document.getElementById('page-0');
+      function openCover() {
+        playBackgroundMusic();
+        page0.classList.add('untying');
+        setTimeout(function () {
+          page0.classList.remove('untying');
+          goToPage(1);
+        }, 300);
+      }
+      page0.addEventListener('click', openCover);
+      page0.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCover();
+        }
+      });
+
+      // Page 3: Red Letter Envelope
+      const envBtn = document.getElementById('envelope-btn');
+      const envSub = document.getElementById('env-sub');
+      const parchmentLetter = document.getElementById('parchment-letter');
+      const p2Next = document.getElementById('p2-next');
+
+      envBtn.addEventListener('click', function () {
+        envBtn.classList.add('hidden');
+        envSub.textContent = 'Read softly ♡';
+        parchmentLetter.classList.remove('hidden');
+        p2Next.classList.remove('hidden');
+      });
+
+      // Page 4: Bonfire Chips + Custom Chip
+      const bonfireStage = document.getElementById('bonfire-stage');
+      const bonfireChips = document.getElementById('bonfire-chips');
+      const customChipForm = document.getElementById('custom-chip-form');
+      const customChipInput = document.getElementById('custom-chip-input');
+
+      function spawnSparks(container) {
+        const target = container || bonfireStage;
+        for (let i = 0; i < 10; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'spark-dot';
+          dot.style.left = '50%';
+          dot.style.top = '45%';
+          dot.style.setProperty('--tx', ((Math.random() - 0.5) * 90) + 'px');
+          dot.style.setProperty('--ty', (-(24 + Math.random() * 55)) + 'px');
+          target.appendChild(dot);
+          setTimeout(function () { dot.remove(); }, 740);
+        }
+      }
+
+      function attachBurnHandler(chip) {
+        chip.addEventListener('click', function () {
+          chip.classList.add('burning');
+          spawnSparks(bonfireStage);
+          setTimeout(function () { chip.remove(); }, 260);
+        });
+      }
+
+      document.querySelectorAll('.burn-chip').forEach(attachBurnHandler);
+
+      customChipForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = customChipInput.value.trim();
+        if (!val) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'burn-chip';
+        btn.textContent = val + ' ×';
+        attachBurnHandler(btn);
+        bonfireChips.appendChild(btn);
+        customChipInput.value = '';
+      });
+
+      // Page 5: 2027 Promises Checkboxes
+      const promiseCbs = document.querySelectorAll('.promise-cb');
+      const sealedStamp = document.getElementById('sealed-stamp');
+      const promisesNote = document.getElementById('promises-note');
+
+      promiseCbs.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          const allChecked = Array.from(promiseCbs).every(function (c) { return c.checked; });
+          if (allChecked) {
+            sealedStamp.classList.remove('hidden');
+            spawnSparks(promisesNote);
+          } else {
+            sealedStamp.classList.add('hidden');
+          }
+        });
+      });
+
+      // Shared Next Page Buttons
+      document.querySelectorAll('[data-next]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = parseInt(btn.getAttribute('data-next'), 10);
+          goToPage(target);
+        });
+      });
+
+      /* =========================================================
+         5. PAGE 6: SKY LANTERN & WEB3FORMS SUBMISSION (FORMDATA)
+         ========================================================= */
+      const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+      const WEB3FORMS_ACCESS_KEY = 'd2dab8e0-c680-4069-ba6f-c1a4f7217f6a';
+
+      const lanternForm = document.getElementById('lantern-form');
+      const wishInput = document.getElementById('wish-input');
+      const releaseBtn = document.getElementById('release-btn');
+      const wishStatus = document.getElementById('wish-status');
+      const skyWindow = document.getElementById('sky-window');
+
+      function setWishStatus(msg, isError) {
+        wishStatus.textContent = msg;
+        wishStatus.classList.toggle('error', Boolean(isError));
+      }
+
+      function launchSkyLantern() {
+        const el = document.createElement('div');
+        el.className = 'rising-lantern';
+        el.style.left = (32 + Math.random() * 36) + '%';
+        el.innerHTML =
+          '<svg width="42" height="54" viewBox="0 0 40 50" fill="none">' +
+            '<path d="M10 8 C10 2 30 2 30 8 L34 32 C34 40 28 45 20 45 C12 45 6 40 6 32 Z" fill="#ff9f43" stroke="#fff3c4" stroke-width="1.3" />' +
+            '<circle cx="20" cy="36" r="5" fill="#fffbeb" opacity="0.92" />' +
+          '</svg>';
+        skyWindow.appendChild(el);
+        setTimeout(function () { el.remove(); }, 4300);
+      }
+
+      lanternForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const text = wishInput.value.trim();
+
+        if (!text) {
+          setWishStatus('Please write a wish or message first ✨', true);
+          wishInput.focus();
+          return;
+        }
+
+        releaseBtn.disabled = true;
+        releaseBtn.textContent = 'Sending...';
+        setWishStatus('Sending your 2027 lantern...', false);
+        launchSkyLantern();
+
+        try {
+          const formData = new FormData();
+          formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+          formData.append('subject', 'New Year 2027 Message from Zinnat');
+          formData.append('from_name', 'New Year 2027 Scrapbook');
+          formData.append('message', text);
+
+          const response = await fetch(WEB3FORMS_ENDPOINT, {
+            method: 'POST',
+            body: formData
+          });
+
+          const result = await response.json();
+          if (response.ok && result.success) {
+            wishInput.value = '';
+            setWishStatus('Lantern released & message sent softly ✨', false);
+          } else {
+            throw new Error(result.message || 'Submission failed');
+          }
+        } catch (err) {
+          setWishStatus('Could not send right now. Please check your connection and try again.', true);
+        } finally {
+          releaseBtn.disabled = false;
+          releaseBtn.textContent = 'Release Lantern ✨';
+        }
+      });
+
+      /* =========================================================
+         INITIALIZE ON WINDOW LOAD
+         ========================================================= */
+      window.onload = function () {
+        updateMusicButton();
+        if (!enforceLock()) {
+          pages[0].classList.remove('hidden');
+          pages[0].classList.add('enter');
+          setInterval(enforceLock, 10000);
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
