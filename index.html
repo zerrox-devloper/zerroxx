@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027</title>
+
+  <!-- Google Fonts: Inter & Space Grotesk (with clean system font fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & RESET
+       ========================================================= */
+    :root {
+      --bg-deep: #0b131e;
+      --bg-mid: #101b29;
+      --bg-bottom: #152334;
+      --aurora-teal: rgba(79, 209, 197, 0.16);
+      --aurora-ice: rgba(144, 205, 244, 0.16);
+      --glass-surface: rgba(255, 255, 255, 0.055);
+      --glass-surface-strong: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-highlight: rgba(255, 255, 255, 0.16);
+      --text-primary: #f1f5f9;
+      --text-secondary: rgba(226, 232, 240, 0.88);
+      --text-muted: rgba(148, 163, 184, 0.85);
+      --accent-teal: #99f6e4;
+      --accent-ice: #bae6fd;
+      --error-soft: #fca5a5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      width: 100%;
+      background: linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    /* =========================================================
+       AMBIENT AURORA ORBS & SNOWFALL CANVAS
+       ========================================================= */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      will-change: transform, opacity;
+    }
+
+    .orb-teal {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      left: -80px;
+      background: radial-gradient(circle, var(--aurora-teal) 0%, rgba(79, 209, 197, 0) 72%);
+      animation: driftTeal 20s ease-in-out infinite alternate;
+    }
+
+    .orb-ice {
+      width: 370px;
+      height: 370px;
+      bottom: -100px;
+      right: -90px;
+      background: radial-gradient(circle, var(--aurora-ice) 0%, rgba(144, 205, 244, 0) 72%);
+      animation: driftIce 24s ease-in-out infinite alternate;
+    }
+
+    .orb-center {
+      width: 260px;
+      height: 260px;
+      top: 46%;
+      left: 52%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(144, 205, 244, 0.1) 0%, rgba(144, 205, 244, 0) 70%);
+      animation: pulseCenter 16s ease-in-out infinite;
+    }
+
+    @keyframes driftTeal {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+      100% { transform: translate(48px, 36px) scale(1.12); opacity: 1; }
+    }
+
+    @keyframes driftIce {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+      100% { transform: translate(-42px, -34px) scale(1.15); opacity: 0.96; }
+    }
+
+    @keyframes pulseCenter {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.55; }
+      50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.85; }
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* =========================================================
+       LAYOUT CONTAINERS & GLASS CARDS
+       ========================================================= */
+    .hidden {
+      display: none !important;
+    }
+
+    .main-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .lock-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .frosted-card {
+      width: 100%;
+      background: linear-gradient(155deg, var(--glass-surface-strong) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow:
+        0 22px 52px -14px rgba(4, 9, 16, 0.68),
+        inset 0 1px 0 var(--glass-highlight);
+    }
+
+    /* =========================================================
+       TYPOGRAPHY & ELEMENTS
+       ========================================================= */
+    .badge-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-ice);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      box-shadow: 0 0 10px rgba(153, 246, 228, 0.8);
+    }
+
+    .hero-heading {
+      font-family: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
+      font-size: clamp(26px, 6.5vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .hero-year {
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-ice));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .ice-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(144, 205, 244, 0.24) 50%, transparent 100%);
+      margin-bottom: 20px;
+    }
+
+    .note-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    .signature {
+      margin-top: 22px;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--accent-ice);
+    }
+
+    /* =========================================================
+       MESSAGE FORM CARD
+       ========================================================= */
+    .card-title {
+      font-family: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .card-subtext {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .message-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .message-textarea {
+      width: 100%;
+      min-height: 104px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(7, 13, 22, 0.42);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .message-textarea::placeholder {
+      color: rgba(148, 163, 184, 0.7);
+    }
+
+    .message-textarea:focus {
+      border-color: rgba(186, 230, 253, 0.5);
+      background: rgba(7, 13, 22, 0.58);
+      box-shadow: 0 0 0 3px rgba(144, 205, 244, 0.1);
+    }
+
+    .form-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .status-text {
+      font-size: 13px;
+      font-weight: 400;
+      min-height: 20px;
+      color: var(--accent-teal);
+    }
+
+    .status-text.error {
+      color: var(--error-soft);
+    }
+
+    .btn-arctic {
+      width: 100%;
+      padding: 13px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      background: linear-gradient(135deg, rgba(79, 209, 197, 0.24) 0%, rgba(144, 205, 244, 0.26) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 22px -6px rgba(4, 9, 16, 0.55);
+      transition: transform 0.18s ease, background 0.25s ease, border-color 0.25s ease, opacity 0.2s ease;
+    }
+
+    .btn-arctic:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(79, 209, 197, 0.34) 0%, rgba(144, 205, 244, 0.36) 100%);
+      border-color: rgba(186, 230, 253, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .btn-arctic:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-arctic:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================
+       LOCK CARD STYLING
+       ========================================================= */
+    .lock-card {
+      text-align: center;
+      padding: 38px 26px;
+    }
+
+    .lock-icon-box {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(186, 230, 253, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-ice);
+      box-shadow: 0 0 28px rgba(144, 205, 244, 0.16);
+    }
+
+    .lock-heading {
+      font-family: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .lock-subtext {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       FOOTER & FADE-IN ANIMATIONS
+       ========================================================= */
+    .page-footer {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(148, 163, 184, 0.72);
+      letter-spacing: 0.02em;
+      padding: 4px 0 8px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+    .delay-4 { animation-delay: 0.30s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Tablet & Desktop Adjustments */
+    @media (min-width: 520px) {
+      .frosted-card {
+        padding: 34px 32px;
+      }
+
+      .form-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .btn-arctic {
+        width: auto;
+        min-width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Soft Aurora Orbs -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-orb orb-teal"></div>
+    <div class="aurora-orb orb-ice"></div>
+    <div class="aurora-orb orb-center"></div>
+  </div>
+
+  <!-- Subtle Falling Snowflakes Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       AUTO-LOCK VIEW (ACTIVE FROM 2 JAN 2027, 12:00 AM IST OR ?lock=1)
+       ========================================================= -->
+  <section id="lock-view" class="lock-container hidden fade-in" aria-label="Page Closed">
+    <div class="frosted-card lock-card">
+      <div class="lock-icon-box" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+          <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
+        </svg>
+      </div>
+      <h1 class="lock-heading">This Page Is Closed</h1>
+      <p class="lock-subtext">This page is no longer active.</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN NEW YEAR 2027 VIEW
+       ========================================================= -->
+  <main id="main-view" class="main-container hidden">
+
+    <!-- Top Subtle Badge -->
+    <div class="badge-wrap fade-in delay-1">
+      <div class="top-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>Happy New Year 2027</span>
+      </div>
+    </div>
+
+    <!-- Main Frosted-Glass Greeting Card -->
+    <article class="frosted-card fade-in delay-2">
+      <h1 class="hero-heading">
+        Happy New Year <span class="hero-year">2027</span>
+      </h1>
+
+      <div class="ice-divider" aria-hidden="true"></div>
+
+      <div class="note-body">
+        <p>Wishing you a peaceful and happy year ahead.</p>
+        <p>May 2027 bring you peace, good health, and everything that makes you genuinely happy.</p>
+        <p>Take care of yourself, and have a really good year ahead.</p>
+      </div>
+
+      <p class="signature">&mdash; A Stranger</p>
+    </article>
+
+    <!-- Second Frosted-Glass Card: Optional Message Box -->
+    <section class="frosted-card fade-in delay-3" aria-label="Optional Message">
+      <h2 class="card-title">If you ever want to say something</h2>
+      <p class="card-subtext">Completely optional &mdash; only if you feel like it.</p>
+
+      <form id="message-form" class="message-form" novalidate>
+        <textarea
+          id="message-input"
+          name="message"
+          class="message-textarea"
+          maxlength="1000"
+          placeholder="Write your message here..."
+          aria-label="Your message"
+        ></textarea>
+
+        <div class="form-footer">
+          <p id="form-status" class="status-text" role="status" aria-live="polite"></p>
+          <button id="send-btn" type="submit" class="btn-arctic">
+            Send Message
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Subtle Footer -->
+    <footer class="page-footer fade-in delay-4">
+      This page will close on 2 Jan 2027.
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. AUTO-LOCK SYSTEM (2 JAN 2027, 12:00 AM IST)
+         ========================================================= */
+      const LOCK_TIMESTAMP = new Date('2027-01-02T00:00:00+05:30').getTime();
+      const lockView = document.getElementById('lock-view');
+      const mainView = document.getElementById('main-view');
+
+      let forcePreview = false;
+      let forceLock = false;
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        forcePreview = params.get('preview') === '1';
+        forceLock = params.get('lock') === '1';
+      } catch (e) {
+        // Ignore if URLSearchParams is unsupported
+      }
+
+      function checkLockState() {
+        const isLocked = forceLock || (!forcePreview && Date.now() >= LOCK_TIMESTAMP);
+        if (isLocked) {
+          mainView.classList.add('hidden');
+          lockView.classList.remove('hidden');
+        } else {
+          lockView.classList.add('hidden');
+          mainView.classList.remove('hidden');
+        }
+      }
+
+      /* =========================================================
+         2. SUBTLE FALLING SNOWFLAKES CANVAS
+         ========================================================= */
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(58, Math.max(24, Math.floor((width * height) / 16000)));
+        flakes = [];
+        for (let i = 0; i < count; i++) {
+          flakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.7 + Math.random() * 1.6,
+            vy: 0.2 + Math.random() * 0.45,
+            vx: (Math.random() - 0.5) * 0.25,
+            alpha: 0.16 + Math.random() * 0.36
+          });
+        }
+      }
+
+      function animateSnow() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.vy;
+          f.x += f.vx;
+
+          if (f.y > height + 6) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 6) f.x = -6;
+          if (f.x < -6) f.x = width + 6;
+
+          ctx.fillStyle = 'rgba(224, 242, 254, ' + f.alpha.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animateSnow);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      /* =========================================================
+         3. WEB3FORMS OPTIONAL MESSAGE BOX
+         ========================================================= */
+      const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+      const WEB3FORMS_ACCESS_KEY = 'd2dab8e0-c680-4069-ba6f-c1a4f7217f6a';
+
+      const messageForm = document.getElementById('message-form');
+      const messageInput = document.getElementById('message-input');
+      const sendBtn = document.getElementById('send-btn');
+      const formStatus = document.getElementById('form-status');
+
+      function setStatus(text, isError) {
+        formStatus.textContent = text;
+        formStatus.classList.toggle('error', Boolean(isError));
+      }
+
+      if (messageForm) {
+        messageForm.addEventListener('submit', async function (event) {
+          event.preventDefault();
+
+          const text = messageInput.value.trim();
+          if (!text) {
+            setStatus('Please write a message first.', true);
+            messageInput.focus();
+            return;
+          }
+
+          sendBtn.disabled = true;
+          sendBtn.textContent = 'Sending...';
+          setStatus('Sending...', false);
+
+          try {
+            const formData = new FormData();
+            formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+            formData.append('subject', 'New Year 2027 Message');
+            formData.append('from_name', 'New Year 2027 Page');
+            formData.append('message', text);
+
+            const response = await fetch(WEB3FORMS_ENDPOINT, {
+              method: 'POST',
+              body: formData
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+              messageInput.value = '';
+              setStatus('Your message has been sent. Take care.', false);
+              sendBtn.textContent = 'Send Message';
+              sendBtn.disabled = false;
+            } else {
+              throw new Error(result.message || 'Unable to send');
+            }
+          } catch (error) {
+            setStatus('Something went wrong. Please check your connection and try again.', true);
+            sendBtn.textContent = 'Send Message';
+            sendBtn.disabled = false;
+          }
+        });
+      }
+
+      /* =========================================================
+         INITIALIZE ON WINDOW LOAD
+         ========================================================= */
+      window.onload = function () {
+        checkLockState();
+        setInterval(checkLockState, 10000);
+        resizeCanvas();
+        animateSnow();
+      };
+    })();
+  </script>
+</body>
+</html>
