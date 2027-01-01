@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>This Website Is Closed</title>
+
+  <!-- Google Fonts: Amiri Quran & Amiri for authentic Mushaf calligraphy, Playfair Display & Inter for refined editorial text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — ROYAL GOLD & IVORY MUSHAF CERTIFICATE
+       ========================================================= */
+    :root {
+      --parchment-light: #FAF6EE;
+      --parchment-warm: #F3EAD8;
+      --card-ivory: #FFFDF8;
+      --gold-bright: #E6C667;
+      --gold-primary: #C9A227;
+      --gold-deep: #9E7B17;
+      --ink-espresso: #231C14;
+      --ink-body: #3A3127;
+      --ink-muted: #766858;
+      --font-quran: 'Amiri Quran', 'Amiri', 'Traditional Arabic', Georgia, serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Warm Ivory Parchment Background with Subtle Paper Grain Texture */
+    body {
+      background-color: var(--parchment-light);
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(255, 253, 248, 0.9) 0%, rgba(243, 234, 216, 0.96) 85%),
+        repeating-linear-gradient(0deg, rgba(158, 123, 23, 0.028) 0px, rgba(158, 123, 23, 0.028) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(158, 123, 23, 0.022) 0px, rgba(158, 123, 23, 0.022) 1px, transparent 1px, transparent 4px);
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 12px;
+      font-family: var(--font-sans);
+      color: var(--ink-espresso);
+    }
+
+    /* =========================================================
+       COMPACT SINGLE-SCREEN CERTIFICATE CARD
+       ========================================================= */
+    .card-shell {
+      width: 94%;
+      max-width: 390px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .certificate-card {
+      position: relative;
+      width: 100%;
+      background-color: var(--card-ivory);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(230, 198, 103, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(230, 198, 103, 0.12) 0%, transparent 55%),
+        repeating-linear-gradient(45deg, rgba(158, 123, 23, 0.014) 0px, rgba(158, 123, 23, 0.014) 1px, transparent 1px, transparent 5px);
+      border-radius: 14px;
+      padding: 8px;
+      border: 1.5px solid var(--gold-primary);
+      box-shadow:
+        0 20px 44px -14px rgba(70, 52, 22, 0.22),
+        0 6px 16px -6px rgba(70, 52, 22, 0.12),
+        inset 0 0 0 1px rgba(230, 198, 103, 0.45);
+      overflow: hidden;
+    }
+
+    /* Subtle Animated Gold Foil Shimmer Along the Outer Border */
+    .certificate-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      padding: 2px;
+      background: linear-gradient(
+        118deg,
+        transparent 22%,
+        rgba(201, 162, 39, 0.65) 44%,
+        rgba(255, 248, 220, 0.95) 50%,
+        rgba(230, 198, 103, 0.65) 56%,
+        transparent 78%
+      );
+      background-size: 260% 260%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: goldFoilShimmer 6.5s ease-in-out infinite;
+    }
+
+    @keyframes goldFoilShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Multi-Layered Metallic Gold Double Border */
+    .gold-frame-outer {
+      position: relative;
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .gold-frame-inner {
+      position: relative;
+      border: 1px solid rgba(158, 123, 23, 0.55);
+      border-radius: 5px;
+      padding: 18px 18px 15px;
+      text-align: center;
+    }
+
+    /* 4 Ornate Inline SVG Gold Filigree Corner Flourishes */
+    .corner {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      color: var(--gold-primary);
+      pointer-events: none;
+    }
+
+    .corner-tl { top: 3px; left: 3px; }
+    .corner-tr { top: 3px; right: 3px; transform: scaleX(-1); }
+    .corner-bl { bottom: 3px; left: 3px; transform: scaleY(-1); }
+    .corner-br { bottom: 3px; right: 3px; transform: scale(-1, -1); }
+
+    /* =========================================================
+       1. CLEAR LOCK HEADER
+       ========================================================= */
+    .lock-badge {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 198, 103, 0.3) 0%, rgba(201, 162, 39, 0.08) 100%);
+      border: 1px solid rgba(201, 162, 39, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-deep);
+    }
+
+    .lock-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-espresso);
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .lock-subtitle {
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* =========================================================
+       ORNATE GOLD DIVIDERS
+       ========================================================= */
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 230px;
+      margin: 12px auto;
+    }
+
+    /* =========================================================
+       3 & 4. SURAH CARTOUCHE & QURANIC ARABIC CALLIGRAPHY
+       ========================================================= */
+    .surah-cartouche {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 2px 18px 4px;
+      margin-bottom: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(230, 198, 103, 0.22) 0%, rgba(201, 162, 39, 0.08) 100%);
+      border: 1px solid rgba(201, 162, 39, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.8);
+      font-family: var(--font-quran);
+      font-size: 1.05rem;
+      color: var(--gold-deep);
+      line-height: 1.35;
+    }
+
+    .cartouche-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      display: inline-block;
+    }
+
+    .ayat-arabic {
+      font-family: var(--font-quran);
+      font-size: 1.34rem;
+      font-weight: 400;
+      line-height: 2.12;
+      color: var(--ink-espresso);
+      direction: rtl;
+      text-align: center;
+      margin: 2px 0 4px;
+    }
+
+    /* Golden Rosette / Medallion Accent for Ayah Number ﴿٤٢﴾ */
+    .ayah-medallion {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      margin-right: 3px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(230, 198, 103, 0.26) 0%, rgba(201, 162, 39, 0.08) 100%);
+      border: 1px solid rgba(201, 162, 39, 0.55);
+      color: var(--gold-deep);
+      font-size: 0.84em;
+      line-height: 1.45;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       6, 7 & 8. HINDI TARJUMA, REFERENCE & SIGNATURE
+       ========================================================= */
+    .tarjuma-label {
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-deep);
+      margin-bottom: 5px;
+    }
+
+    .tarjuma-text {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 400;
+      line-height: 1.56;
+      color: var(--ink-body);
+      margin-bottom: 12px;
+    }
+
+    .surah-ref {
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-deep);
+      margin-bottom: 8px;
+    }
+
+    .signature {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* Extra Compact Fit for Smaller Phone Viewports */
+    @media (max-height: 670px) {
+      .gold-frame-inner {
+        padding: 14px 15px 12px;
+      }
+      .ornate-divider {
+        margin: 9px auto;
+      }
+      .ayat-arabic {
+        font-size: 1.24rem;
+        line-height: 1.98;
+      }
+      .tarjuma-text {
+        font-size: 0.83rem;
+        line-height: 1.48;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Permanently Locked Royal Gold & White Certificate Card -->
+  <main class="card-shell">
+    <article class="certificate-card" aria-label="This Website Is Closed">
+      <div class="gold-frame-outer">
+        <div class="gold-frame-inner">
+
+          <!-- 4 Ornate Gold Filigree Corner Flourishes -->
+          <svg class="corner corner-tl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M3 37 V11 C3 6.6 6.6 3 11 3 H37" stroke="currentColor" stroke-width="1.6" />
+            <path d="M3 17 C10.5 17 17 10.5 17 3" stroke="#9E7B17" stroke-width="1.1" />
+            <path d="M7 11 C7 8.8 8.8 7 11 7" stroke="#E6C667" stroke-width="1.2" />
+            <circle cx="8" cy="8" r="1.8" fill="#9E7B17" />
+          </svg>
+          <svg class="corner corner-tr" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M3 37 V11 C3 6.6 6.6 3 11 3 H37" stroke="currentColor" stroke-width="1.6" />
+            <path d="M3 17 C10.5 17 17 10.5 17 3" stroke="#9E7B17" stroke-width="1.1" />
+            <path d="M7 11 C7 8.8 8.8 7 11 7" stroke="#E6C667" stroke-width="1.2" />
+            <circle cx="8" cy="8" r="1.8" fill="#9E7B17" />
+          </svg>
+          <svg class="corner corner-bl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M3 37 V11 C3 6.6 6.6 3 11 3 H37" stroke="currentColor" stroke-width="1.6" />
+            <path d="M3 17 C10.5 17 17 10.5 17 3" stroke="#9E7B17" stroke-width="1.1" />
+            <path d="M7 11 C7 8.8 8.8 7 11 7" stroke="#E6C667" stroke-width="1.2" />
+            <circle cx="8" cy="8" r="1.8" fill="#9E7B17" />
+          </svg>
+          <svg class="corner corner-br" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M3 37 V11 C3 6.6 6.6 3 11 3 H37" stroke="currentColor" stroke-width="1.6" />
+            <path d="M3 17 C10.5 17 17 10.5 17 3" stroke="#9E7B17" stroke-width="1.1" />
+            <path d="M7 11 C7 8.8 8.8 7 11 7" stroke="#E6C667" stroke-width="1.2" />
+            <circle cx="8" cy="8" r="1.8" fill="#9E7B17" />
+          </svg>
+
+          <!-- 1. Clear Lock Header -->
+          <div class="lock-badge" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+              <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
+            </svg>
+          </div>
+          <h1 class="lock-title">This Website Is Closed</h1>
+          <p class="lock-subtitle">This page is permanently locked.</p>
+
+          <!-- 2. Thin Ornate Gold Divider -->
+          <div class="ornate-divider" aria-hidden="true">
+            <svg width="100%" height="12" viewBox="0 0 230 12" fill="none">
+              <line x1="0" y1="6" x2="98" y2="6" stroke="#C9A227" stroke-opacity="0.6" stroke-width="1" />
+              <line x1="132" y1="6" x2="230" y2="6" stroke="#C9A227" stroke-opacity="0.6" stroke-width="1" />
+              <path d="M115 1.5 L121 6 L115 10.5 L109 6 Z" fill="rgba(230, 198, 103, 0.35)" stroke="#9E7B17" stroke-width="1" />
+            </svg>
+          </div>
+
+          <!-- 3. Ornate Gold Surah Cartouche -->
+          <div class="surah-cartouche" lang="ar" dir="rtl">
+            <span class="cartouche-dot" aria-hidden="true"></span>
+            <span>سُورَةُ إِبْرَاهِيمَ</span>
+            <span class="cartouche-dot" aria-hidden="true"></span>
+          </div>
+
+          <!-- 4. Authentic Quranic Arabic Calligraphy -->
+          <p class="ayat-arabic" lang="ar" dir="rtl">
+            وَلَا تَحْسَبَنَّ اللَّهَ غَافِلًا عَمَّا يَعْمَلُ الظَّالِمُونَ ۚ إِنَّمَا يُؤَخِّرُهُمْ لِيَوْمٍ تَشْخَصُ فِيهِ الْأَبْصَارُ <span class="ayah-medallion">﴿٤٢﴾</span>
+          </p>
+
+          <!-- 5. Thin Gold Ornamental Divider -->
+          <div class="ornate-divider" aria-hidden="true">
+            <svg width="100%" height="12" viewBox="0 0 230 12" fill="none">
+              <line x1="0" y1="6" x2="98" y2="6" stroke="#C9A227" stroke-opacity="0.6" stroke-width="1" />
+              <line x1="132" y1="6" x2="230" y2="6" stroke="#C9A227" stroke-opacity="0.6" stroke-width="1" />
+              <path d="M115 1.5 L121 6 L115 10.5 L109 6 Z" fill="rgba(230, 198, 103, 0.35)" stroke="#9E7B17" stroke-width="1" />
+              <circle cx="115" cy="6" r="1.4" fill="#9E7B17" />
+            </svg>
+          </div>
+
+          <!-- 6. Exact Hindi Tarjuma -->
+          <p class="tarjuma-label">Hindi tarjuma:</p>
+          <p class="tarjuma-text">
+            Aur tum hargiz ye gumaan na karna ki Allah zalimon ke aamaal se bekhabar hai. Woh toh unhein bas us din ke liye mohlat de raha hai, jis din aankhein phati ki phati reh jayengi.
+          </p>
+
+          <!-- 7. Reference Line -->
+          <p class="surah-ref">❖ Surah Ibrahim · 14:42 ❖</p>
+
+          <!-- 8. Subtle Anonymous Signature -->
+          <p class="signature">— A Stranger</p>
+
+        </div>
+      </div>
+    </article>
+  </main>
+
+</body>
+</html>
